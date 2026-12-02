@@ -51,4 +51,14 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+    //EXTRAS
+
+    implementation("com.squareup.retrofit2:retrofit:2.9.0") //realizar peticiones Volley  = Retrofit
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")  //adaptador de GSON
+    implementation("com.google.code.gson:gson:2.10.1") //GSON
+    implementation("com.squareup.okhttp3:logging-interceptor:4.10.0")  //CREAE CONFIGURACIONES DE RETROFIT
+    implementation("androidx.navigation:navigation-compose:2.8.3") //navegacion
+
+    implementation("androidx.compose.material:material-icons-extended")
 }
