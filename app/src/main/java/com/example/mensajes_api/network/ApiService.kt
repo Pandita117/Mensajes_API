@@ -10,7 +10,7 @@ import retrofit2.http.POST
 
 interface ApiService {
 
-    @POST("users/enter")
+    @POST("v1/users/enter")
     suspend fun enterUser(@Body request: EnterRequest): UserDto
 
     @GET("v1/messages")

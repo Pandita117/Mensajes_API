@@ -1,6 +1,8 @@
 package com.example.mensajes_api.components
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -25,7 +27,7 @@ fun AppTopBar(
     onRefreshClick: (() -> Unit)? = null,
     isDarkTheme: Boolean,
     onToggleTheme: () -> Unit,
-    ) {
+) {
     var menuExpanded by remember { mutableStateOf(false) }
 
     TopAppBar(
@@ -34,7 +36,6 @@ fun AppTopBar(
             containerColor = MaterialTheme.colorScheme.primaryContainer,
             titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
         ),
-
         actions = {
             if (onRefreshClick != null) {
                 IconButton(onClick = onRefreshClick) {
@@ -44,28 +45,37 @@ fun AppTopBar(
                     )
                 }
             }
-            DropdownMenu(
-                expanded = menuExpanded,
-                onDismissRequest = {menuExpanded =false }
-            ) {
-                DropdownMenuItem(
-                    text = {Text(if (isDarkTheme) "Tema claro" else "Tema oscuro")},
-                    onClick = {
-                        onToggleTheme()
-                        menuExpanded = false
-                    }
-                )
 
+            // El Box ancla el menú desplegable justo debajo del botón de tres puntos
+            Box {
+                IconButton(onClick = { menuExpanded = true }) {
+                    Icon(
+                        imageVector = Icons.Default.MoreVert,
+                        contentDescription = "Más opciones"
+                    )
+                }
 
-                DropdownMenuItem(
-                    text = { Text("Salir") },
-                    onClick = {
-                        menuExpanded = false
-                        exitProcess(0)
-                    }
-                )
+                DropdownMenu(
+                    expanded = menuExpanded,
+                    onDismissRequest = { menuExpanded = false }
+                ) {
+                    DropdownMenuItem(
+                        text = { Text(if (isDarkTheme) "Tema claro" else "Tema oscuro") },
+                        onClick = {
+                            onToggleTheme()
+                            menuExpanded = false
+                        }
+                    )
+
+                    DropdownMenuItem(
+                        text = { Text("Salir") },
+                        onClick = {
+                            menuExpanded = false
+                            exitProcess(0)
+                        }
+                    )
+                }
             }
-
         }
     )
 }

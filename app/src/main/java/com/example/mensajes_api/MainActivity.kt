@@ -43,7 +43,9 @@ class MainActivity : ComponentActivity() {
                         currentUserName = user.name,
                         messages = chatViewModel.messages,
                         isDarkTheme = isDarkTheme,
+                        //cambia color
                         onToggleTheme = { isDarkTheme = !isDarkTheme },
+                        //actualiza chavos
                         onRefresh = { chatViewModel.loadMessages() },
                         onSendMessage = { text, onSent ->
                             chatViewModel.sendMessages(text, onSent)
