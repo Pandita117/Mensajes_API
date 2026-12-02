@@ -3,45 +3,54 @@ package com.example.mensajes_api
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.mensajes_api.ui.theme.Mensajes_APiTheme
+import androidx.activity.viewModels
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import com.example.mensajes_api.ui.screens.ChatScreen
+import com.example.mensajes_api.ui.screens.LoginScreen
+import com.example.mensajes_api.ui.theme.Mensajes_apiTheme
+import com.example.mensajes_api.viewmodel.ChatViewModel
 
 class MainActivity : ComponentActivity() {
+
+    private val chatViewModel: ChatViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContent {
-            Mensajes_APiTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
+            var isDarkTheme by remember { mutableStateOf(false) }
+            var isLoggedIn by remember { mutableStateOf(false) }
+
+            Mensajes_apiTheme(darkTheme = isDarkTheme) {
+                val user = chatViewModel.currentUser
+                if (!isLoggedIn || user == null) {
+                    LoginScreen(
+                        isLoading = chatViewModel.isLoading,
+                        errorMessage = chatViewModel.errorMessage,
+                        isDarkTheme = isDarkTheme,
+                        onToggleTheme = { isDarkTheme = !isDarkTheme },
+                        onEnterClick = { name ->
+                            chatViewModel.enterUser(name) {
+                                isLoggedIn = true
+                            }
+                        }
+                    )
+                } else {
+                    ChatScreen(
+                        currentUserId = user.id,
+                        currentUserName = user.name,
+                        messages = chatViewModel.messages,
+                        isDarkTheme = isDarkTheme,
+                        onToggleTheme = { isDarkTheme = !isDarkTheme },
+                        onRefresh = { chatViewModel.loadMessages() },
+                        onSendMessage = { text, onSent ->
+                            chatViewModel.sendMessages(text, onSent)
+                        }
                     )
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    Mensajes_APiTheme {
-        Greeting("Android")
     }
 }
